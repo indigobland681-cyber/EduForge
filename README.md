@@ -80,4 +80,8 @@ npm test -- --run
 - [API 集成指南](docs/integration-guide.md)
 - [运行手册](docs/runbook.md)
 - [交接说明](docs/handoff.md)
+- [赛题要求对齐矩阵](docs/competition-alignment.md)
+- [系统开发说明书](docs/system-development-spec.md)
+- [测试说明书](docs/test-report.md)
+- [开源依赖、AI 工具与协议说明](docs/licenses-and-tools.md)
 - [前端设计系统](docs/design-system/MASTER.md)

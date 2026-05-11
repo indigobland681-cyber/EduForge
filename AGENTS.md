@@ -15,6 +15,10 @@
 - `docs/integration-guide.md`：API 使用说明。
 - `docs/runbook.md`：运行、验证和故障处理。
 - `docs/handoff.md`：已完成内容、验证记录和剩余工作。
+- `docs/competition-alignment.md`：赛题要求、当前覆盖情况和缺口优先级。
+- `docs/system-development-spec.md`：系统开发说明书。
+- `docs/test-report.md`：测试说明书。
+- `docs/licenses-and-tools.md`：开源依赖、AI 工具和协议说明。
 - `docs/design-system/MASTER.md`：前端 Swiss 设计系统。
 
 ## 常用命令
@@ -54,4 +58,4 @@ npm run build
 - 前端测评区只展示题目和解析入口，尚未接入交互式提交。
 - 前端 API 地址固定为 `http://127.0.0.1:8000`。
 - 没有数据库持久化、用户登录、教师端或真实向量检索。
-
+- 赛题要求文档来自项目根目录 `比赛要求.txt`，后续变更需同步 `docs/competition-alignment.md`。
