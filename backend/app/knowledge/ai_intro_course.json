@@ -1,0 +1,76 @@
+{
+  "topics": [
+    {
+      "id": "ai-overview",
+      "name": "人工智能概述",
+      "chapter": "第 1 章",
+      "difficulty": "入门",
+      "prerequisites": [],
+      "knowledge_points": ["人工智能定义", "发展历史", "典型应用"],
+      "resource_tags": ["概念", "导论", "伦理"]
+    },
+    {
+      "id": "state-space-search",
+      "name": "状态空间搜索",
+      "chapter": "第 2 章",
+      "difficulty": "中等",
+      "prerequisites": ["人工智能概述"],
+      "knowledge_points": ["状态表示", "广度优先搜索", "深度优先搜索", "A* 搜索", "启发式函数"],
+      "resource_tags": ["搜索", "路径规划", "图示"]
+    },
+    {
+      "id": "knowledge-reasoning",
+      "name": "知识表示与推理",
+      "chapter": "第 3 章",
+      "difficulty": "中等",
+      "prerequisites": ["人工智能概述"],
+      "knowledge_points": ["谓词逻辑", "产生式规则", "语义网络", "推理链"],
+      "resource_tags": ["知识表示", "推理", "逻辑"]
+    },
+    {
+      "id": "machine-learning",
+      "name": "机器学习基础",
+      "chapter": "第 4 章",
+      "difficulty": "中等",
+      "prerequisites": ["概率基础", "线性代数基础"],
+      "knowledge_points": ["监督学习", "无监督学习", "训练集", "测试集", "模型评估", "过拟合"],
+      "resource_tags": ["机器学习", "模型评估", "Python", "考试复习"]
+    },
+    {
+      "id": "neural-network",
+      "name": "神经网络与深度学习",
+      "chapter": "第 5 章",
+      "difficulty": "进阶",
+      "prerequisites": ["机器学习基础"],
+      "knowledge_points": ["感知机", "反向传播", "激活函数", "卷积神经网络"],
+      "resource_tags": ["深度学习", "神经网络", "代码实验"]
+    },
+    {
+      "id": "nlp",
+      "name": "自然语言处理",
+      "chapter": "第 6 章",
+      "difficulty": "进阶",
+      "prerequisites": ["机器学习基础"],
+      "knowledge_points": ["分词", "词向量", "文本分类", "大语言模型"],
+      "resource_tags": ["NLP", "大模型", "文本"]
+    },
+    {
+      "id": "computer-vision",
+      "name": "计算机视觉",
+      "chapter": "第 7 章",
+      "difficulty": "进阶",
+      "prerequisites": ["机器学习基础", "神经网络与深度学习"],
+      "knowledge_points": ["图像分类", "卷积", "目标检测", "数据增强"],
+      "resource_tags": ["视觉", "图像识别", "项目实践"]
+    },
+    {
+      "id": "ai-safety-ethics",
+      "name": "人工智能伦理与安全",
+      "chapter": "第 8 章",
+      "difficulty": "入门",
+      "prerequisites": ["人工智能概述"],
+      "knowledge_points": ["偏见", "隐私", "可解释性", "安全治理"],
+      "resource_tags": ["伦理", "安全", "可信 AI"]
+    }
+  ]
+}
