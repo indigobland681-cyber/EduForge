@@ -1,7 +1,0 @@
-pyproject.toml
-eduforge_backend.egg-info/PKG-INFO
-eduforge_backend.egg-info/SOURCES.txt
-eduforge_backend.egg-info/dependency_links.txt
-eduforge_backend.egg-info/requires.txt
-eduforge_backend.egg-info/top_level.txt
-tests/test_knowledge_repository.py
