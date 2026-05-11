@@ -1,0 +1,11 @@
+:root {
+  --color-bg: #ffffff;
+  --color-panel: #f7f7f8;
+  --color-text: #111111;
+  --color-muted: #5f6368;
+  --color-border: #d9dde3;
+  --color-accent: #002fa7;
+  --color-danger: #b42318;
+  --color-success: #157347;
+  --font-sans: Inter, "Helvetica Neue", Arial, sans-serif;
+}
