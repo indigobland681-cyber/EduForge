@@ -116,3 +116,18 @@ class GenerateResponse(BaseModel):
     learning_path: LearningPath
     safety: SafetyReview
 
+
+class CourseContext(BaseModel):
+    topic: CourseTopic
+    matched_keywords: list[str]
+
+
+class AssessmentQuestion(BaseModel):
+    id: str
+    question: str
+    answer: str
+    knowledge_point: str
+
+
+class AssessmentSubmission(BaseModel):
+    answers: list[AssessmentAnswer]
