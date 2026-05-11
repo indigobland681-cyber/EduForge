@@ -15,5 +15,9 @@ describe("AgentTimeline", () => {
 
     expect(screen.getByText("画像智能体")).toBeInTheDocument();
     expect(screen.getByText("安全校验智能体")).toBeInTheDocument();
+    expect(screen.getByRole("progressbar", { name: "智能体生成进度" })).toHaveAttribute(
+      "aria-valuenow",
+      "2"
+    );
   });
 });

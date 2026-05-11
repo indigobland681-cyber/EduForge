@@ -46,7 +46,7 @@ npm test -- --run
 | 文件 | 覆盖内容 |
 | --- | --- |
 | `frontend/src/__tests__/App.test.tsx` | 工作台关键标题渲染 |
-| `frontend/src/features/agents/AgentTimeline.test.tsx` | 智能体步骤展示 |
+| `frontend/src/features/agents/AgentTimeline.test.tsx` | 智能体步骤展示和生成进度条 |
 | `frontend/src/features/resources/ResourceTabs.test.tsx` | 5 类资源标签展示 |
 | `frontend/src/features/assessment/AssessmentPanel.test.tsx` | 答题提交与测评反馈展示 |
 
