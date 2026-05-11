@@ -10,6 +10,10 @@
 
 ---
 
+## 执行状态
+
+该计划已在 `codex/eduforge-mvp` 分支完成首轮执行。当前代码事实与剩余工作以 `docs/handoff.md`、`docs/architecture.md`、`docs/integration-guide.md` 和 `docs/runbook.md` 为准。本文件保留为实现过程与任务拆分参考，不再作为当前待办清单使用。
+
 ## 1. 文件结构
 
 ### 1.1 根目录

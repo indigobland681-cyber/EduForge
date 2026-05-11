@@ -76,7 +76,7 @@
 - 计算机视觉
 - 人工智能伦理与安全
 
-知识库首版可以使用 JSON 或 SQLite 存储。向量检索接口保留，后续接入 Chroma 或 FAISS。
+知识库首版使用 JSON 存储。向量检索接口保留，后续接入 Chroma、FAISS、SQLite 或 PostgreSQL。
 
 ### 4.3 多智能体协作
 
@@ -171,7 +171,7 @@ mock 模式下，资源内容由模板和课程知识库组合生成，保证稳
 
 - 前端：React + Vite + TypeScript
 - 后端：FastAPI
-- 数据库：SQLite，保留 PostgreSQL 迁移空间
+- 数据存储：首版使用 JSON 与内存状态，保留 SQLite / PostgreSQL 迁移空间
 - 检索：首版使用结构化知识库，预留 Chroma 或 FAISS
 - 大模型：mock provider + 星火 provider 接口
 - 文档：Markdown + Mermaid
@@ -210,7 +210,6 @@ frontend/
 | GET | /api/course | 获取课程知识库摘要 |
 | POST | /api/profile/chat | 提交画像对话并更新画像 |
 | POST | /api/generate | 启动多智能体资源生成 |
-| GET | /api/runs/{run_id} | 查询智能体运行状态 |
 | POST | /api/assessment/submit | 提交测评并更新画像 |
 | GET | /api/demo/sample | 获取演示样例数据 |
 
@@ -295,12 +294,13 @@ frontend/
 | 首版范围过大 | 开发延期 | 严格限制为单课程、单用户、演示闭环 |
 | 安全校验难以完全自动化 | 生成内容可能有误 | 首版标记不确定性和引用提示，不伪造来源 |
 
-## 11. 后续实现顺序
+## 11. 实现状态与后续顺序
 
-1. 初始化前后端项目骨架和基础开发脚本。
-2. 建立课程知识库、数据模型和 mock 生成器。
-3. 实现后端 orchestrator 与 6 个智能体接口。
-4. 实现画像对话、资源生成、路径规划和测评 API。
-5. 实现前端工作台、智能体进度、资源卡片和学习路径。
-6. 补齐测试、文档、PPT 大纲和演示视频脚本。
+截至 2026-05-11，`codex/eduforge-mvp` 分支已实现首版 mock 演示闭环：后端知识库、6 个智能体、`/api/generate`、前端工作台、演示材料和基础测试均已完成。后续继续增强时按以下顺序推进：
+
+1. 将前端测评区从展示升级为可答题交互，并接入 `/api/assessment/submit`。
+2. 将前端 API 地址改为环境变量配置。
+3. 接入真实星火 provider，同时保留 mock 模式。
+4. 将 JSON 知识库升级为资料上传与向量检索。
+5. 补齐浏览器截图级响应式验收。
 
