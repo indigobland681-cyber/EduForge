@@ -16,6 +16,42 @@
 - 后端：FastAPI + Pydantic
 - 测试：pytest + Vitest + Testing Library
 
+## 本地运行
+
+后端：
+
+```bash
+cd backend
+python -m pip install -e .
+python -m uvicorn app.main:app --reload --port 8000
+```
+
+前端：
+
+```bash
+cd frontend
+npm install
+npm run dev -- --host 127.0.0.1 --port 5173
+```
+
+浏览器打开 `http://127.0.0.1:5173`。
+
+## 测试
+
+后端：
+
+```bash
+cd backend
+python -m pytest -v
+```
+
+前端：
+
+```bash
+cd frontend
+npm test -- --run
+```
+
 ## 演示闭环
 
 1. 学生通过自然语言描述学习基础、目标和约束。
@@ -23,4 +59,3 @@
 3. 多智能体协作生成讲解、思维导图、练习题、拓展阅读和代码实验。
 4. 系统生成个性化学习路径。
 5. 学生完成测评，系统更新画像并调整后续建议。
-
