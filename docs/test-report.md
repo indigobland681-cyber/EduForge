@@ -48,8 +48,9 @@ npm test -- --run
 | `frontend/src/__tests__/App.test.tsx` | 工作台关键标题渲染 |
 | `frontend/src/features/agents/AgentTimeline.test.tsx` | 智能体步骤展示 |
 | `frontend/src/features/resources/ResourceTabs.test.tsx` | 5 类资源标签展示 |
+| `frontend/src/features/assessment/AssessmentPanel.test.tsx` | 答题提交与测评反馈展示 |
 
-已验证结果：3 个测试通过。
+已验证结果：4 个测试通过。
 
 ## 5. 构建验证
 
@@ -106,4 +107,3 @@ cd frontend
 npm test -- --run
 npm run build
 ```
-

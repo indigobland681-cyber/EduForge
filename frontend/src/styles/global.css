@@ -228,6 +228,31 @@ textarea:focus-visible,
   font-weight: 700;
 }
 
+.option-list {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.option-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  border: 1px solid var(--color-border);
+  padding: 8px 10px;
+}
+
+.option-item input {
+  width: 18px;
+  height: 18px;
+}
+
+.assessment-report {
+  margin-top: 12px;
+  border-color: var(--color-accent);
+}
+
 @media (max-width: 1023px) {
   .app-shell {
     display: block;

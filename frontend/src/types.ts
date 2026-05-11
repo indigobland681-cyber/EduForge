@@ -75,3 +75,15 @@ export interface GenerateResponse {
   learning_path: LearningPath;
   safety: SafetyReview;
 }
+
+export interface AssessmentAnswer {
+  question_id: string;
+  answer: string;
+}
+
+export interface AssessmentReport {
+  score: number;
+  total: number;
+  updated_weak_points: string[];
+  feedback: string;
+}
