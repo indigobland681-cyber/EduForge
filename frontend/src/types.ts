@@ -1,3 +1,111 @@
+export type StudyMode = "course_doc" | "mindmap" | "quiz" | "code" | "project";
+
+export interface LearningProfile {
+  user_id: string;
+  current_subject: string;
+  current_knowledge_point: string;
+  learning_goals: string[];
+  level: string;
+  weak_points: string[];
+  common_mistakes: string[];
+  mastered: string[];
+  stage: string;
+  explanation_preference: string;
+  recent_records: string[];
+  interests: string[];
+}
+
+export interface ChatMessage {
+  role: "user" | "assistant" | "system";
+  content: string;
+}
+
+export interface RecommendationItem {
+  id: string;
+  question: string;
+  mode: StudyMode;
+  reason: string;
+}
+
+export interface SafetyCheckResult {
+  passed: boolean;
+  risk_level: "low" | "medium" | "high";
+  notes: string[];
+}
+
+export interface MindMapNode {
+  title: string;
+  summary: string;
+  importance: "low" | "medium" | "high";
+  related_topics: string[];
+  children: MindMapNode[];
+}
+
+export interface QuizQuestion {
+  id: string;
+  question: string;
+  type: "single_choice" | "true_false" | "fill_blank" | "short_answer" | "code";
+  knowledge_point: string;
+  difficulty: string;
+  options: string[];
+  answer: string;
+  explanation: string;
+  common_mistakes: string[];
+}
+
+export interface ModeResult {
+  mode: StudyMode;
+  title: string;
+  content_markdown: string;
+  mindmap?: MindMapNode | null;
+  questions: QuizQuestion[];
+  code: string;
+  analysis: string;
+  project?: Record<string, unknown> | null;
+}
+
+export interface ChatResponse {
+  conversation_id: string;
+  message: ChatMessage;
+  profile: LearningProfile;
+  mode_result: ModeResult;
+  recommendations: RecommendationItem[];
+  safety: SafetyCheckResult;
+}
+
+export interface ConversationSummary {
+  id: string;
+  title: string;
+  subject: string;
+  mode: StudyMode;
+  updated_at: string;
+}
+
+export interface ConversationDetail {
+  id: string;
+  messages: ChatMessage[];
+}
+
+export interface CodeExplainResponse {
+  language: string;
+  code: string;
+  explanation: string;
+  analysis: string;
+  variants: Array<{ name: string; description: string }>;
+}
+
+export interface ProjectGenerateResponse {
+  project: Record<string, unknown>;
+}
+
+export interface QuizSubmitResult {
+  question_id: string;
+  is_correct: boolean;
+  correct_answer: string;
+  explanation: string;
+  updated_profile: LearningProfile;
+}
+
 export type AgentStatus = "pending" | "running" | "completed" | "needs_review" | "failed";
 
 export interface StudentProfile {
@@ -12,6 +120,18 @@ export interface StudentProfile {
     deadline: string | null;
   };
   feedback_history: string[];
+}
+
+export interface GenerateResponse {
+  profile: StudentProfile;
+  run: {
+    run_id: string;
+    status: string;
+    steps: AgentStep[];
+  };
+  resources: ResourceBundle;
+  learning_path: LearningPath;
+  safety: SafetyReview;
 }
 
 export interface AgentStep {
@@ -62,18 +182,6 @@ export interface LearningPath {
 export interface SafetyReview {
   status: "passed" | "needs_review";
   notes: string[];
-}
-
-export interface GenerateResponse {
-  profile: StudentProfile;
-  run: {
-    run_id: string;
-    status: string;
-    steps: AgentStep[];
-  };
-  resources: ResourceBundle;
-  learning_path: LearningPath;
-  safety: SafetyReview;
 }
 
 export interface AssessmentAnswer {

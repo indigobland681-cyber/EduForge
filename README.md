@@ -1,87 +1,114 @@
 # 智学工坊 EduForge
 
-面向《人工智能导论》课程的个性化学习资源生成与多智能体辅导平台。
+面向大学生的 AI 学习辅助系统 MVP。当前示范学科为《数据结构》，支持多轮对话构建学习画像，并围绕课程讲解、思维导图、题库、代码辅导和项目实操五种模式提供引导式学习。
 
-## 首版目标
+## 项目架构设计
 
-- 对话式建立学生画像。
-- 多智能体生成学习资源。
-- 自动规划个性化学习路径。
-- 小测评驱动画像更新。
-- mock 模式完整演示。
+后端采用 FastAPI 分层结构：
 
-## 技术栈
+- `api/`：REST 与流式接口路由
+- `services/`：聊天编排、画像更新、模式生成、推荐问题、安全检查
+- `repositories/`：SQLite 单用户演示存储
+- `models/`：Pydantic 数据模型
+- `llm/`：统一 LLM Provider，支持 Spark-X2 与 mock fallback
+- `llm/prompts/`：聊天、画像、推荐、题库、导图、代码、项目案例 Prompt 模板
 
-- 前端：React + Vite + TypeScript
-- 后端：FastAPI + Pydantic
-- 测试：pytest + Vitest + Testing Library
-- 图标：Lucide
-- Markdown 渲染：react-markdown
+前端采用 React + TypeScript + Vite，界面参考 ChatGPT Web 的深色工作台：左侧历史和模式切换，中间聊天与模式结果，右侧学习画像。
 
-## 当前实现状态
+## 目录结构
 
-当前分支提供可运行的 mock 演示版：
+```text
+backend/app/
+  api/
+  core/
+  knowledge/
+  llm/
+  models/
+  repositories/
+  services/
+frontend/src/
+  api/
+  data/
+  features/learning/
+  styles/
+```
 
-- 后端内置《人工智能导论》课程知识库，文件位于 `backend/app/knowledge/ai_intro_course.json`。
-- 后端通过 `LearningOrchestrator` 串联 6 个智能体，返回一次完整生成结果。
-- 前端直接进入三栏工作台，后端不可用时自动使用 `frontend/src/data/demo.ts` 兜底数据。
-- 前端测评区展示题目和解析入口；答题提交流程已在后端预留 API，前端尚未做交互式提交。
-- 星火等真实大模型 provider 只保留接口形态，首版默认使用 mock 结果。
+## 核心功能
+
+- 多轮对话更新 `LearningProfile`
+- 五大模式：课程讲解、思维导图、题库、编写代码、项目实操案例
+- 每轮回答生成“猜你想问”
+- `/api/chat/stream` 支持 SSE 流式输出
+- SQLite 存储画像、会话、消息、题目、答题记录
+- 内容安全检查与不确定性提示
+- Spark-X2 优先，失败或无密钥时 mock fallback
+
+## API
+
+- `POST /api/chat`
+- `POST /api/chat/stream`
+- `GET /api/conversations`
+- `GET /api/conversations/{id}`
+- `GET /api/profile/{user_id}`
+- `POST /api/profile/update`
+- `POST /api/recommendations`
+- `POST /api/quiz/generate`
+- `POST /api/quiz/submit`
+- `POST /api/mindmap/generate`
+- `POST /api/code/explain`
+- `POST /api/project/generate`
+
+旧版演示接口 `/api/generate`、`/api/assessment/submit` 仍保留，便于兼容已有测试和演示资料。
+
+## Spark-X2 配置
+
+复制 `backend/.env.example` 为 `backend/.env`，填入真实密钥：
+
+```env
+LLM_PROVIDER=sparkx2
+SPARK_X2_API_PASSWORD=your_api_password
+SPARK_X2_BASE_URL=https://spark-api-open.xf-yun.com/x2/
+SPARK_X2_MODEL=spark-x
+SQLITE_PATH=data/eduforge.db
+```
+
+`backend/.env` 已被 `.gitignore` 忽略，不要把真实密钥写入 `.env.example` 或文档。
 
 ## 本地运行
 
 后端：
 
-```bash
+```powershell
 cd backend
 python -m pip install -e .
-python -m uvicorn app.main:app --reload --port 8000
+python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
 前端：
 
-```bash
+```powershell
 cd frontend
 npm install
 npm run dev -- --host 127.0.0.1 --port 5173
 ```
 
-浏览器打开 `http://127.0.0.1:5173`。
-
-前端默认请求 `http://127.0.0.1:8000`。如果后端未启动，页面会自动展示演示数据。
+访问 `http://127.0.0.1:5173`。
 
 ## 测试
 
-后端：
-
-```bash
+```powershell
 cd backend
 python -m pytest -v
-```
 
-前端：
-
-```bash
 cd frontend
 npm test -- --run
+npm run build
 ```
 
-## 演示闭环
+## 后续优化建议
 
-1. 学生通过自然语言描述学习基础、目标和约束。
-2. 系统生成结构化学习画像。
-3. 多智能体协作生成讲解、思维导图、练习题、拓展阅读和代码实验。
-4. 系统生成个性化学习路径。
-5. 前端展示测评题目与解析入口；后端提供测评提交接口用于后续接入交互式答题。
-
-## 文档索引
-
-- [架构说明](docs/architecture.md)
-- [API 集成指南](docs/integration-guide.md)
-- [运行手册](docs/runbook.md)
-- [交接说明](docs/handoff.md)
-- [赛题要求对齐矩阵](docs/competition-alignment.md)
-- [系统开发说明书](docs/system-development-spec.md)
-- [测试说明书](docs/test-report.md)
-- [开源依赖、AI 工具与协议说明](docs/licenses-and-tools.md)
-- [前端设计系统](docs/design-system/MASTER.md)
+- 增加用户登录和多用户隔离
+- 将 SQLite 切换为 PostgreSQL
+- 增加课程资料上传与向量检索
+- 增加错题本专页和学习报告导出
+- 增加教师端题库与课程知识图谱管理

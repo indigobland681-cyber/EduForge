@@ -3,6 +3,11 @@ __pycache__/
 .pytest_cache/
 .venv/
 .env
+backend/data/
+backend/src/data/
+logs/
+nul
+backend/nul
 node_modules/
 dist/
 coverage/
